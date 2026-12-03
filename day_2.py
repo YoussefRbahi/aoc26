@@ -28,7 +28,7 @@ for i in range(len(task_data)):
     if step <= 0:
         distance += len(letters_map) + step
 
-print("Distance 1 =", distance)
+print("Part 1 =", distance)
 
 # Version 2.1:
 # Start already at at the first position, then compare that with next one, and if it's not same, increase its index in letters_map by 1 and compare again
@@ -53,7 +53,7 @@ for i in range(1, len(task_data2)):
         else:
             j += 1
 
-print("Distance 2 = ", distance2)
+print("Part 1 =", distance2)
 
 
 # Version 3:  Close to version 2 but cleaner and similar to how the human brain does it.
@@ -70,43 +70,50 @@ def traverse(data):
     return distance
 
 
-print("Distance 3 = ", traverse(task_data))
+print("Part 1 =", traverse(task_data))
 
 # task_data = "groovyyoyo"
 
 ## Part 2:
 
-# Stupidest way:
-# sorted_data = (
-#     ["r"] * task_data.count("r")
-#     + ["v"] * task_data.count("v")
-#     + ["b"] * task_data.count("b")
-#     + ["g"] * task_data.count("g")
-#     + ["y"] * task_data.count("y")
-#     + ["o"] * task_data.count("o")
-# )
+# Stupid but simple:
+sorted_data = (
+    ["r"] * task_data.count("r")
+    + ["v"] * task_data.count("v")
+    + ["b"] * task_data.count("b")
+    + ["g"] * task_data.count("g")
+    + ["y"] * task_data.count("y")
+    + ["o"] * task_data.count("o")
+)
 
-# Cleanest stupidest way:
+print("Part 2 =", traverse(sorted_data))
+
+# Cleanest way
 sorted_data = "".join([i * task_data.count(i) for i in "rvbgyo"])
 
-
-# Flexible stupid way:
-
-# sorted_data = []
-# for i in letters_map[0] + letters_map[-1:0:-1]:
-#     for l in range(task_data.count(i)):
-#         sorted_data.append(i)
-
-# Same but with .extend() :
-# sorted_data = []
-# for i in letters_map[0] + letters_map[-1:0:-1]:
-#     sorted_data.extend([i] * task_data.count(i))
+print("Part 2 =", traverse(sorted_data))
 
 
-# # Cleaner flexible stupid way:
-# sorted_data = [
-#     i for i in letters_map[0] + letters_map[-1:0:-1] for _ in range(task_data.count(i))
-# ]
+# Generalized nested loops
+sorted_data = []
+for i in letters_map[0] + letters_map[-1:0:-1]:
+    for l in range(task_data.count(i)):
+        sorted_data.append(i)
+
+print("Part 2 =", traverse(sorted_data))
 
 
-print("Distance 4 = ", traverse(sorted_data))
+# Same but with .extend():
+sorted_data = []
+for i in letters_map[0] + letters_map[-1:0:-1]:
+    sorted_data.extend([i] * task_data.count(i))
+
+print("Part 2 =", traverse(sorted_data))
+
+# Same but with list comprehension:
+sorted_data = [
+    i for i in letters_map[0] + letters_map[-1:0:-1] for _ in range(task_data.count(i))
+]
+
+
+print("Part 2 =", traverse(sorted_data))
