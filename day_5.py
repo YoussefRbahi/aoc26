@@ -1,4 +1,5 @@
 import re
+import sys
 
 with open("./day_5_data.txt") as data_file:
     task_data = data_file.read()
@@ -66,6 +67,50 @@ for i in range(len(commands)):
             value3 = commands[k](value2)
             values.add(value3)
 
-print(values)
 
 print("Part 1:", sum(values))
+
+
+## Part 2 using recursive DFS
+
+values = set()
+
+
+def explore(number):
+    if number in values:
+        return
+    values.add(number)
+    for command in commands:
+        next_number = command(number)
+        if next_number > 9999:
+            continue
+
+        explore(next_number)
+
+
+sys.setrecursionlimit(100000)
+
+explore(0)
+
+print("Part 2:", sum(values))
+
+
+## Part 2 using iterative DFS
+
+visited = {0}
+stack = [0]
+
+while stack:
+    number = stack.pop()
+    for command in commands:
+        next_number = command(number)
+
+        if next_number > 9999:
+            continue
+
+        if next_number not in visited:
+            visited.add(next_number)
+            stack.append(next_number)
+
+
+print("Part 2:", sum(visited))
